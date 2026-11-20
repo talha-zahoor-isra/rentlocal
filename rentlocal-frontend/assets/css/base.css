@@ -1,0 +1,5 @@
+body{background:var(--bg);min-height:100vh;display:flex;flex-direction:column}main{flex:1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px;background:var(--green);color:#fff;padding:.6rem 1rem;z-index:99}.skip:focus{left:8px;top:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

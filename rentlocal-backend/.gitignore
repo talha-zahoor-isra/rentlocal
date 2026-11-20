@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+media/*
+!media/listings/
+media/listings/*
+!media/listings/.gitkeep
+staticfiles/
+db.sqlite3
+.idea/
+.vscode/

@@ -1,0 +1,4 @@
+.browse-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:2rem;padding:2rem 0 4rem;align-items:start}
+.filters{border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;position:sticky;top:84px}.filters h2{font-size:1.2rem;margin-bottom:1rem}
+.results-bar{display:flex;justify-content:space-between;margin-bottom:1rem}
+@media (max-width:860px){.browse-layout{grid-template-columns:minmax(0,1fr)}.filters{position:static}}

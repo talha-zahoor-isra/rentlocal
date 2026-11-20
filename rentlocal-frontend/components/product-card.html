@@ -1,0 +1,9 @@
+<article class="card">
+  <a class="card-media" href="{{ detail_url }}" style="--tone:{{ tone }}" aria-label="View {{ title }}"><span aria-hidden="true">{{ icon }}</span><span class="badge">{{ distance }} km away</span></a>
+  <div class="card-body">
+    <p class="small muted">{{ category }}, {{ city }}</p>
+    <h3><a href="{{ detail_url }}">{{ title }}</a></h3>
+    <p class="price"><strong>{{ from_price }}</strong> per {{ unit }}</p>
+    {% include "call-button.html" %}
+  </div>
+</article>

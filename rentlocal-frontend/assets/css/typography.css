@@ -1,0 +1,5 @@
+body{font:16px/1.6 var(--font-body);color:var(--ink)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;letter-spacing:-.01em;font-weight:700}
+h1{font-size:clamp(2.3rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3vw,2.2rem)}h3{font-size:1.15rem}
+.lead{font-size:1.15rem;max-width:56ch}.muted{color:var(--muted)}.small{font-size:.875rem}
+.prose{max-width:68ch}.prose h2{font-size:1.4rem;margin:2rem 0 .5rem}.prose p,.prose ul{margin-bottom:1rem}.prose ul{list-style:disc;padding-left:1.25rem}

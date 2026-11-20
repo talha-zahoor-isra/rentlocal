@@ -1,0 +1,4 @@
+@media (max-width:860px){
+.nav-toggle{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;padding:.75rem 1rem;border-bottom:1px solid var(--line)}.nav.open{display:flex}
+.split,.browse-layout,.site-footer .container,.hero .container{grid-template-columns:1fr}.filters,.sticky-box{position:static}
+.section{padding:2.5rem 0}.hero-rings{display:none}.hero-search{grid-template-columns:1fr}}
