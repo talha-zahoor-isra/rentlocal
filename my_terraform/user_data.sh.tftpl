@@ -1,0 +1,58 @@
+#!/bin/bash
+set -euo pipefail
+
+exec > >(tee -a /var/log/rentlocal-bootstrap.log | logger -t rentlocal-bootstrap -s 2>/dev/console) 2>&1
+
+# Install Docker, Git and utilities on Amazon Linux 2023.
+dnf update -y
+dnf install -y docker git amazon-ssm-agent
+systemctl enable --now docker
+systemctl enable --now amazon-ssm-agent
+
+# Install a pinned Docker Compose v2 plugin.
+install -d -m 0755 /usr/local/lib/docker/cli-plugins
+curl -fL --retry 5 --retry-delay 3 \
+  "https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-x86_64" \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+chmod 0755 /usr/local/lib/docker/cli-plugins/docker-compose
+docker compose version
+
+# Create a small swap file to reduce the risk of memory pressure during image builds.
+if [ ! -f /swapfile ]; then
+  fallocate -l 2G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=2048
+  chmod 600 /swapfile
+  mkswap /swapfile
+fi
+swapon /swapfile || true
+grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+
+# Fetch the public RentLocal repository.
+mkdir -p /opt/rentlocal
+if [ ! -d /opt/rentlocal/.git ]; then
+  git clone --depth 1 https://github.com/talha-zahoor-isra/rentlocal.git /opt/rentlocal
+fi
+cd /opt/rentlocal
+
+# Generate the production environment using the exact variable names expected by the app.
+cat > rentlocal-backend/.env.production <<'RENTLOCAL_ENV'
+DJANGO_SETTINGS_MODULE=config.settings_production
+DJANGO_SECRET_KEY=${django_secret_key}
+DJANGO_ALLOWED_HOSTS=${domain_name},${www_domain_name}
+CSRF_TRUSTED_ORIGINS=https://${domain_name},https://${www_domain_name}
+CORS_ALLOWED_ORIGINS=https://${domain_name},https://${www_domain_name}
+DJANGO_SECURE_SSL_REDIRECT=True
+DJANGO_HSTS_SECONDS=3600
+DJANGO_LOG_LEVEL=INFO
+RENTLOCAL_TOKEN_TTL_HOURS=168
+RUN_MIGRATIONS=1
+
+DB_NAME=rentlocal
+DB_USER=rentlocal
+DB_PASSWORD=${db_password}
+DB_HOST=db
+DB_PORT=5432
+RENTLOCAL_ENV
+chmod 600 rentlocal-backend/.env.production
+
+# Build and start the repository's production Nginx + Django + PostGIS stack.
+docker compose -f docker-compose.prod.yml up -d --build

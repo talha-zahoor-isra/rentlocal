@@ -33,3 +33,7 @@ Thumbs.db
 
 # Old local database backups
 /RentLocal/
+
+# Local database backups
+/rentlocal-backend/backup.sql
+/rentlocal-backend/backup-before-integration.sql

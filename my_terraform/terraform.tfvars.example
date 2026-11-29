@@ -1,0 +1,10 @@
+project_name       = "rentlocal"
+aws_region         = "us-east-1"
+domain_name        = "rentlocal.work.gd"
+www_domain_name    = "www.rentlocal.work.gd"
+instance_type      = "t3.small"
+root_volume_size   = 25
+
+# Keep false for the first apply. Add ACM DNS validation records at DNSExit,
+# wait until ACM says Issued, then change this to true and apply again.
+enable_https_listener = false

@@ -1,0 +1,10 @@
+{
+    "commands":  [
+                     "echo DJANGO_ALLOWED_HOSTS",
+                     "sudo docker exec rentlocal-backend-1 printenv ALLOWED_HOSTS",
+                     "echo ROOT_DOMAIN_HEALTH",
+                     "sudo docker exec rentlocal-backend-1 python -c \"import urllib.request; r=urllib.request.Request(\u0027http://localhost:8000/api/health/\u0027,headers={\u0027Host\u0027:\u0027rentlocal.work.gd\u0027}); print(urllib.request.urlopen(r).status)\"",
+                     "echo WWW_DOMAIN_HEALTH",
+                     "sudo docker exec rentlocal-backend-1 python -c \"import urllib.request; r=urllib.request.Request(\u0027http://localhost:8000/api/health/\u0027,headers={\u0027Host\u0027:\u0027www.rentlocal.work.gd\u0027}); print(urllib.request.urlopen(r).status)\""
+                 ]
+}
